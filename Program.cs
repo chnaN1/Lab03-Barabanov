@@ -141,6 +141,25 @@ namespace Lab03
             Console.WriteLine($"Число {number} чётное: {isEven}");
 
             Console.WriteLine();
+            Console.WriteLine("Задание 2. x++ и ++x в выражениях:");
+
+            // Постфикс: в выражение попадает старое значение (5), и только потом x становится 6.
+            int postfix = 5;
+            int takenPostfix = postfix++;
+            Console.WriteLine($"postfix++ отдал {takenPostfix}, теперь postfix = {postfix}");
+
+            // Префикс: сначала x увеличивается до 6, и в выражение попадает уже новое значение.
+            int prefix = 5;
+            int takenPrefix = ++prefix;
+            Console.WriteLine($"++prefix отдал {takenPrefix}, теперь prefix = {prefix}");
+
+            // Оба в одном выражении: слева c++ отдаёт 5 (c становится 6),
+            // справа ++c сначала делает 7 и отдаёт 7. Итог: 5 + 7 = 12.
+            int c = 5;
+            int sum = c++ + ++c;
+            Console.WriteLine($"c++ + ++c = {sum}, теперь c = {c}");
+
+            Console.WriteLine();
         }
 
         static bool CheckAndPrint(char name, bool value)
