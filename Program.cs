@@ -132,6 +132,15 @@ namespace Lab03
             Console.WriteLine($"Зачислен:            {admitted}");
 
             Console.WriteLine();
+            Console.WriteLine("Задание 1. Чётное или нечётное:");
+
+            Console.Write("Введите целое число: ");
+            int number = int.Parse(Console.ReadLine() ?? "");
+
+            bool isEven = number % 2 == 0;
+            Console.WriteLine($"Число {number} чётное: {isEven}");
+
+            Console.WriteLine();
         }
 
         static bool CheckAndPrint(char name, bool value)
