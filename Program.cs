@@ -47,6 +47,53 @@ namespace Lab03
             Console.WriteLine($"теперь attempts = {attempts}");
 
             Console.WriteLine();
+            Console.WriteLine("Операторы сравнения:");
+
+            int myScore = 4;
+            int passingScore = 3;
+            int myAge = 17;
+            int adultAge = 18;
+
+            Console.WriteLine($"myScore == passingScore: {myScore == passingScore}");
+            Console.WriteLine($"myScore != passingScore: {myScore != passingScore}");
+            Console.WriteLine($"myScore > passingScore:  {myScore > passingScore}");
+            Console.WriteLine($"myScore < passingScore:  {myScore < passingScore}");
+            Console.WriteLine($"myScore >= passingScore: {myScore >= passingScore}");
+            Console.WriteLine($"myScore <= passingScore: {myScore <= passingScore}");
+
+            bool isAdult = myAge >= adultAge;
+            Console.WriteLine($"Мне {myAge}, совершеннолетний: {isAdult}");
+
+            Console.WriteLine();
+            Console.WriteLine("Логические операторы:");
+
+            bool hasTicket = true;
+            bool hasPassport = false;
+
+            bool canBoard = hasTicket && hasPassport;
+            Console.WriteLine($"hasTicket && hasPassport = {canBoard}");
+
+            bool canEnter = hasTicket || hasPassport;
+            Console.WriteLine($"hasTicket || hasPassport = {canEnter}");
+
+            Console.WriteLine($"!hasPassport = {!hasPassport}");
+
+            Console.WriteLine();
+            Console.WriteLine("Короткое замыкание:");
+
+            bool andResult = CheckAndPrint('A', false) && CheckAndPrint('B', true);
+            Console.WriteLine($"A && B = {andResult}");
+
+            bool orResult = CheckAndPrint('C', true) || CheckAndPrint('D', false);
+            Console.WriteLine($"C || D = {orResult}");
+
+            Console.WriteLine();
+        }
+
+        static bool CheckAndPrint(char name, bool value)
+        {
+            Console.WriteLine($"Вычисляется: {name}");
+            return value;
         }
     }
 }
