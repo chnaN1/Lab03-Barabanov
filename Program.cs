@@ -88,6 +88,50 @@ namespace Lab03
             Console.WriteLine($"C || D = {orResult}");
 
             Console.WriteLine();
+            Console.WriteLine("Приоритет операций:");
+
+            bool first = true || false && false;
+            bool second = true || (false && false);
+
+            Console.WriteLine($"true || false && false   = {first}");
+            Console.WriteLine($"true || (false && false) = {second}");
+
+            int total1 = 10 - 2 * 3 + 4 / 2;
+            int total2 = 10 - (2 * 3) + (4 / 2);
+
+            Console.WriteLine($"10 - 2 * 3 + 4 / 2     = {total1}");
+            Console.WriteLine($"10 - (2 * 3) + (4 / 2) = {total2}");
+
+            Console.WriteLine();
+            Console.WriteLine("Приёмная комиссия:");
+
+            Console.Write("Балл по математике: ");
+            int mathScore = int.Parse(Console.ReadLine() ?? "");
+
+            Console.Write("Балл по русскому языку: ");
+            int russianScore = int.Parse(Console.ReadLine() ?? "");
+
+            Console.Write("Средний балл аттестата: ");
+            double averageMark = double.Parse((Console.ReadLine() ?? "").Replace('.', ','));
+
+            Console.Write("Есть ли льгота (1 - да, 0 - нет): ");
+            int benefitInput = int.Parse(Console.ReadLine() ?? "");
+
+            bool passedMath = mathScore >= 60;
+            bool passedRussian = russianScore >= 60;
+            bool goodAverage = averageMark >= 4.0;
+            bool hasBenefit = benefitInput == 1;
+
+            bool admitted = (passedMath && passedRussian && goodAverage) || hasBenefit;
+
+            Console.WriteLine();
+            Console.WriteLine($"Математика >= 60:    {passedMath}");
+            Console.WriteLine($"Русский >= 60:       {passedRussian}");
+            Console.WriteLine($"Средний балл >= 4.0: {goodAverage}");
+            Console.WriteLine($"Льгота:              {hasBenefit}");
+            Console.WriteLine($"Зачислен:            {admitted}");
+
+            Console.WriteLine();
         }
 
         static bool CheckAndPrint(char name, bool value)
