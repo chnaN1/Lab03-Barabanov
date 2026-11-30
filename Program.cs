@@ -160,6 +160,27 @@ namespace Lab03
             Console.WriteLine($"c++ + ++c = {sum}, теперь c = {c}");
 
             Console.WriteLine();
+            Console.WriteLine("Задание 3. Скидка:");
+
+            Console.Write("Сумма покупки: ");
+            double purchaseTotal = double.Parse((Console.ReadLine() ?? "").Replace('.', ','));
+
+            Console.Write("Карта постоянного клиента (1 - да, 0 - нет): ");
+            bool hasCard = int.Parse(Console.ReadLine() ?? "") == 1;
+
+            Console.Write("Количество товаров в чеке: ");
+            int itemsCount = int.Parse(Console.ReadLine() ?? "");
+
+            bool bigPurchase = purchaseTotal >= 3000;
+            bool manyItems = itemsCount >= 3;
+
+            bool eligibleForDiscount = (bigPurchase && manyItems) || hasCard;
+
+            Console.WriteLine();
+            Console.WriteLine($"Сумма >= 3000:      {bigPurchase}");
+            Console.WriteLine($"Товаров >= 3:       {manyItems}");
+            Console.WriteLine($"Есть карта клиента: {hasCard}");
+            Console.WriteLine($"Скидка положена:    {eligibleForDiscount}");
         }
 
         static bool CheckAndPrint(char name, bool value)
