@@ -27,6 +27,26 @@ namespace Lab03
             Console.WriteLine($"После %= 7:   {balance}");
 
             Console.WriteLine();
+            Console.WriteLine("Инкремент и декремент:");
+
+            int lessonNumber = 1;
+            int weekNumber = 1;
+
+            Console.WriteLine($"lessonNumber++ вернул: {lessonNumber++}");
+            Console.WriteLine($"теперь lessonNumber = {lessonNumber}");
+
+            Console.WriteLine($"++weekNumber вернул:   {++weekNumber}");
+            Console.WriteLine($"теперь weekNumber = {weekNumber}");
+
+            int lives = 3;
+            Console.WriteLine($"lives-- вернул:        {lives--}");
+            Console.WriteLine($"теперь lives = {lives}");
+
+            int attempts = 5;
+            Console.WriteLine($"--attempts вернул:     {--attempts}");
+            Console.WriteLine($"теперь attempts = {attempts}");
+
+            Console.WriteLine();
         }
     }
 }
